@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จัดการใบสมัคร — หลังจอ COMSCI</title>
+  <meta name="description" content="หน้าจัดการใบสมัครสำหรับทีมงาน">
+  <meta name="theme-color" content="#14174a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Kanit:wght@300;400;500;600;700&family=Kode+Mono:wght@700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="subpage">
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="sparkle" viewBox="0 0 100 100">
+      <path d="M50 0C52.5 36 64 47.5 100 50 64 52.5 52.5 64 50 100 47.5 64 36 52.5 0 50 36 47.5 47.5 36 50 0Z"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+  </svg>
+
+  <!-- Sidebar (desktop) / top bar (mobile) -->
+  <header class="sidebar rail">
+    <a class="sidebar__logo" href="../" aria-label="I CS YOU CAMP — กลับหน้าหลัก">
+      <img src="../assets/images/logo.svg" alt="" width="66" height="83">
+    </a>
+    <nav class="rail__nav" aria-label="เมนูหลัก">
+      <a class="rail__link" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.8l8 6.4V20a.8.8 0 0 1-.8.8h-4.7v-6h-5v6H4.8A.8.8 0 0 1 4 20Z"/></svg><span>หน้าหลัก</span></a>
+      <a class="rail__link" href="../register/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9.2 4V2.8h5.6V4M8.5 10h7M8.5 13.8h7M8.5 17.6h4"/></svg><span>สมัครค่าย</span></a>
+      <a class="rail__link" href="../profile/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>โปรไฟล์</span></a>
+      <a class="rail__link" href="../admin/" aria-current="page" data-staff-only hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.6c0 4.4-2.9 7.9-7 9.4-4.1-1.5-7-5-7-9.4V6Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg><span>ทีมงาน</span></a>
+    </nav>
+    <div class="rail__foot">
+      <a class="rail__avatar" href="../profile/" data-signed-in hidden data-user-avatar aria-label="โปรไฟล์"></a>
+      <button class="rail__link" type="button" data-signed-in hidden data-signout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4.2a.8.8 0 0 1 .8.8v14.4a.8.8 0 0 1-.8.8H14M10 8l-4 4 4 4M6 12h10"/></svg><span>ออกจากระบบ</span></button>
+      <a class="rail__link" href="../login/" data-signed-out hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.8a.8.8 0 0 0-.8.8v14.4a.8.8 0 0 0 .8.8H10M14 8l4 4-4 4M18 12H8"/></svg><span>เข้าสู่ระบบ</span></a>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <header class="page-head">
+      <p class="kicker">Staff only</p>
+      <h1 class="page-title">จัดการใบสมัคร</h1>
+      <p class="page-lead">ดูใบสมัคร ค้นหา ตั้งสถานะผลการคัดเลือก และดาวน์โหลดเป็นไฟล์ CSV</p>
+    </header>
+
+    <div class="notice notice--warn" data-demo-only hidden>
+      <svg aria-hidden="true"><use href="#i-info"/></svg>
+      <p class="notice__body"><strong>โหมดทดลอง</strong> · ยังไม่ได้เชื่อมต่อเซิร์ฟเวอร์ ข้อมูลทั้งหมดเก็บไว้ในเบราว์เซอร์นี้เท่านั้น
+        (ตั้งค่า <code>apiBase</code> ใน <code>js/config.js</code> เพื่อใช้งานจริง)</p>
+    </div>
+
+    <div class="loading" id="loading">กำลังโหลดใบสมัคร…</div>
+
+    <section class="card" id="denied" hidden>
+      <h2 class="card__title">หน้านี้สำหรับทีมงานเท่านั้น</h2>
+      <p class="card__sub" id="denied-text">บัญชีนี้ไม่มีสิทธิ์เข้าถึงหน้าจัดการใบสมัคร</p>
+      <div class="actions">
+        <a class="button" href="../profile/">ไปที่โปรไฟล์</a>
+        <button class="button button--quiet" type="button" data-signout="switch">ใช้บัญชีอื่น</button>
+      </div>
+    </section>
+
+    <div id="admin" hidden>
+      <div class="stats" id="stats" role="group" aria-label="กรองตามสถานะ"></div>
+
+      <div class="toolbar">
+        <label class="sr-only" for="q">ค้นหา</label>
+        <input class="input input--search" id="q" type="search" placeholder="ค้นหาชื่อ ชื่อเล่น โรงเรียน จังหวัด หรืออีเมล…" autocomplete="off">
+        <label class="sr-only" for="f-grade">ระดับชั้น</label>
+        <select class="input" id="f-grade"><option value="">ทุกระดับชั้น</option></select>
+        <label class="sr-only" for="f-track">สายที่สนใจ</label>
+        <select class="input" id="f-track"><option value="">ทุกสาย</option></select>
+        <button class="button button--small" type="button" id="export">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+          ดาวน์โหลด CSV
+        </button>
+        <button class="button button--small button--quiet" type="button" id="reset-demo" data-demo-only hidden>ล้างข้อมูลทดลอง</button>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">ชื่อ-นามสกุล</th>
+              <th scope="col">ระดับชั้น</th>
+              <th scope="col">โรงเรียน</th>
+              <th scope="col">จังหวัด</th>
+              <th scope="col">สายที่สนใจ</th>
+              <th scope="col">ส่งเมื่อ</th>
+              <th scope="col">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>ไม่พบใบสมัครที่ตรงกับตัวกรอง</p>
+      </div>
+    </div>
+
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <header class="drawer__head">
+        <div>
+          <h2 id="drawer-title"></h2>
+          <p id="drawer-sub"></p>
+        </div>
+        <button class="button button--small button--quiet" type="button" id="drawer-close">ปิด</button>
+      </header>
+      <div class="drawer__body detail" id="drawer-body"></div>
+      <footer class="drawer__foot">
+        <p class="field__label">ผลการคัดเลือก</p>
+        <div class="status-picker" id="status-picker" role="group" aria-label="ตั้งสถานะ"></div>
+        <label class="field__label" for="note" style="margin-top: 14px">บันทึกของทีมงาน (ผู้สมัครไม่เห็น)</label>
+        <textarea class="input" id="note" rows="2" maxlength="1000"></textarea>
+        <div class="actions" style="margin-top: 14px">
+          <button class="button button--primary button--small" type="button" id="save-detail">บันทึก</button>
+          <span class="field__hint" id="detail-state" aria-live="polite"></span>
+        </div>
+      </footer>
+    </dialog>
+  </main>
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/form-schema.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=Inter:wght@400;700&family=Kanit:wght@300;400;700&family=Noto+Sans+Thai+Looped:wght@400;700&family=Orbitron:wght@600&family=Prompt:wght@300&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel&family=IBM+Plex+Mono&family=Inter:wght@400;700&family=Kanit:wght@300;400;500;600;700&family=Kode+Mono:wght@700&family=Noto+Sans+Thai+Looped:wght@400;700&family=Prompt:wght@300;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,6 +19,9 @@
     <symbol id="sparkle" viewBox="0 0 100 100">
       <path d="M50 0C52.5 36 64 47.5 100 50 64 52.5 52.5 64 50 100 47.5 64 36 52.5 0 50 36 47.5 47.5 36 50 0Z"/>
     </symbol>
+    <symbol id="chevrons-left" viewBox="0 0 37.25 25.75">
+      <path d="M0 12.9 8 0h6.5L6.75 12.9l7.75 12.85H8ZM22.75 12.9 30.75 0h6.5L29.5 12.9l7.75 12.85h-6.5Z"/>
+    </symbol>
   </svg>
 
   <!-- Sidebar (desktop) / top bar (mobile) -->
@@ -26,11 +29,34 @@
     <a class="sidebar__logo" href="#top" aria-label="I CS YOU CAMP — กลับขึ้นด้านบน">
       <img src="assets/images/logo.svg" alt="" width="66" height="83">
     </a>
-    <div class="dots" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <!-- "scroll down" arrows: light up one by one, then fade out one by one -->
-    <a class="chevrons" href="#about" aria-label="เลื่อนลงไปอ่านต่อ">
+
+    <!-- js/app.js turns this into the profile link + avatar once signed in -->
+    <a class="sidebar__account" href="login/" data-account aria-label="เข้าสู่ระบบ / สมัครสมาชิก">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>
+    </a>
+
+    <!-- Section pager: the numbers follow the scroll position, ▲ / ▼ glide to the previous / next section -->
+    <nav class="pager" aria-label="ส่วนต่างๆ ของหน้า">
+      <button class="pager__btn pager__btn--prev" type="button" aria-label="ส่วนก่อนหน้า">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14M6 17l6-6 6 6"/></svg>
+      </button>
+      <div class="pager__window">
+        <ol class="pager__list">
+          <li><a class="pager__num" href="#top" data-label="หน้าแรก"><span class="sr-only">หน้าแรก </span>01</a></li>
+          <li><a class="pager__num" href="#about" data-label="เกี่ยวกับค่าย"><span class="sr-only">เกี่ยวกับค่าย </span>02</a></li>
+          <li><a class="pager__num" href="#activity" data-label="กิจกรรมในค่าย"><span class="sr-only">กิจกรรมในค่าย </span>03</a></li>
+          <li><a class="pager__num" href="#schedule" data-label="กำหนดการ"><span class="sr-only">กำหนดการ </span>04</a></li>
+          <li><a class="pager__num" href="#sponsors" data-label="ผู้จัดและผู้สนับสนุน"><span class="sr-only">ผู้จัดและผู้สนับสนุน </span>05</a></li>
+        </ol>
+      </div>
+      <button class="pager__btn pager__btn--next" type="button" aria-label="ส่วนถัดไป">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 6 6-6M5 19.5h14"/></svg>
+      </button>
+      <p class="pager__label" aria-hidden="true"></p>
+    </nav>
+
+    <!-- "scroll down" arrows: light up one by one, then fade out one by one; also jump to the next section -->
+    <a class="chevrons" href="#about" aria-label="เลื่อนไปส่วนถัดไป">
       <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M7 7 40 40 73 7"/></svg>
       <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M7 7 40 40 73 7"/></svg>
       <svg viewBox="0 0 80 50" aria-hidden="true"><path d="M7 7 40 40 73 7"/></svg>
@@ -49,6 +75,9 @@
         <p class="hero__tagline">I CS YOU CAMP</p>
       </div>
 
+      <svg class="sparkle sparkle--gold hero__spark-a" aria-hidden="true"><use href="#sparkle"/></svg>
+      <svg class="sparkle sparkle--faint hero__spark-b" aria-hidden="true"><use href="#sparkle"/></svg>
+
       <div class="hero__content">
         <h1 class="hero__logo">
           <img src="assets/images/camp-logo.png" alt="หลังจอ COMSCI CAMP" width="1245" height="465">
@@ -57,18 +86,20 @@
         <p class="hero__subtitle">เปิดโลกการเรียนรู้ ค้นหาตัวตนที่ใช่ไปกับ <span class="nowrap">หลังจอ COMSCI</span></p>
 
         <div class="hero__actions">
-          <!-- TODO: point this at the registration form -->
-          <a class="btn btn--primary" href="#">Register!</a>
-          <a class="btn btn--ghost" href="#about">อ่านรายละเอียด</a>
+          <a class="btn btn--primary" href="register/">
+            Register!
+            <svg class="btn__icon" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5h10M6.5 1 11 5 6.5 9"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#about">
+            อ่านรายละเอียด
+            <svg class="btn__icon btn__icon--down" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </a>
         </div>
-
-        <svg class="sparkle sparkle--gold hero__spark-a" aria-hidden="true"><use href="#sparkle"/></svg>
-        <svg class="sparkle sparkle--dim hero__spark-b" aria-hidden="true"><use href="#sparkle"/></svg>
       </div>
 
       <div class="hero__deco hero__deco--bottom" aria-hidden="true">
-        <svg class="slashes" viewBox="0 0 408 40">
-          <path d="M4 36 32 4M45 36 73 4M86 36 114 4M127 36 155 4M168 36 196 4M209 36 237 4M250 36 278 4M291 36 319 4M332 36 360 4M373 36 401 4"/>
+        <svg class="slashes" viewBox="0 0 409 38">
+          <path d="M3.3 34.7l34.4-31.4M44 34.7l34.4-31.4M84.7 34.7l34.4-31.4M125.4 34.7l34.4-31.4M166.1 34.7l34.4-31.4M206.8 34.7l34.4-31.4M247.5 34.7l34.4-31.4M288.2 34.7l34.4-31.4M328.9 34.7l34.4-31.4M369.6 34.7l34.4-31.4"/>
         </svg>
         <div class="lines lines--reverse">
           <i class="lines__s"></i><i></i><i></i><i></i><i class="lines__s"></i><i class="lines__long"></i>
@@ -77,95 +108,138 @@
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="about" id="about">
-      <h2 class="about__title">ICSYOU CAMP คืออะไร?</h2>
-      <div class="about__body">
-        <p>
-          หลังจอคอมไซน์คือค่ายที่จัดขึ้นสำหรับน้องๆมัธยมศึกษาตอนปลายที่มีความสนใจและอยากค้นหาตัวเองในสาย
-          เทคโนโลยี โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน ตลอดระยะเวลาในค่าย
-          น้องๆจะได้เรียนรู้ผ่านกิจกรรมที่ออกแบบมาให้เข้าใจง่าย สนุก และได้ลองลงมือปฏิบัติจริง
-        </p>
-        <p>
-          นอกจากเนื้อหาวิชาการและทักษะที่นำไปต่อยอดได้จริงแล้วค่ายนี้ยังเป็นพื้นที่เปิดกว้างให้ทุกคนได้แลกเปลี่ยนไอเดียถามตอบทุกข้อสงสัยเกี่ยวกับการเรียนและอาชีพในอนาคตกับพี่ๆ
-          พร้อมสร้างมิตรภาพดีๆ จากเพื่อนใหม่ที่มีความสนใจเดียวกัน
-        </p>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <svg class="sparkle sparkle--faint about__spark-a" aria-hidden="true"><use href="#sparkle"/></svg>
+      <svg class="sparkle sparkle--gold about__spark-b" aria-hidden="true"><use href="#sparkle"/></svg>
+
+      <div class="about__rule about__rule--top" aria-hidden="true"></div>
+
+      <div class="about__text">
+        <h2 class="about__title" id="about-title">หลังจอ Com Sci คืออะไร?</h2>
+        <div class="about__body">
+          <p>
+            หลังจอคอมไซน์คือค่ายที่จัดขึ้นสำหรับน้องๆมัธยมศึกษาตอนปลายที่มีความสนใจและอยากค้นหาตัวเองในสาย
+            เทคโนโลยี โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน ตลอดระยะเวลาในค่าย
+            น้องๆจะได้เรียนรู้ผ่านกิจกรรมที่ออกแบบมาให้เข้าใจง่าย สนุก และได้ลองลงมือปฏิบัติจริง
+          </p>
+          <p>
+            นอกจากเนื้อหาวิชาการและทักษะที่นำไปต่อยอดได้จริงแล้วค่ายนี้ยังเป็นพื้นที่เปิดกว้างให้ทุกคน<br class="br-desktop">
+            ได้แลกเปลี่ยนไอเดียถามตอบทุกข้อสงสัยเกี่ยวกับการเรียนและอาชีพในอนาคตกับพี่ๆ
+            พร้อมสร้างมิตรภาพดีๆ จากเพื่อนใหม่ที่มีความสนใจเดียวกัน
+          </p>
+        </div>
       </div>
 
-      <svg class="sparkle sparkle--gold about__spark-a" aria-hidden="true"><use href="#sparkle"/></svg>
-      <svg class="sparkle sparkle--faint about__spark-b" aria-hidden="true"><use href="#sparkle"/></svg>
+      <img class="about__art" src="assets/images/about-laptop.jpg" alt="" width="1000" height="900" aria-hidden="true">
+
+      <svg class="about__slashes about__slashes--faint" viewBox="0 0 34.5 370.5" aria-hidden="true">
+        <path d="M3.1 3.1l28.3 32.8M3.1 39.93l28.3 32.8M3.1 76.76l28.3 32.8M3.1 113.59l28.3 32.8M3.1 150.42l28.3 32.8M3.1 187.25l28.3 32.8M3.1 224.08l28.3 32.8M3.1 260.91l28.3 32.8M3.1 297.74l28.3 32.8M3.1 334.57l28.3 32.8"/>
+      </svg>
+      <svg class="about__slashes" viewBox="0 0 38 409" aria-hidden="true">
+        <path d="M3.5 3.5l31 36M3.5 44.17l31 36M3.5 84.84l31 36M3.5 125.51l31 36M3.5 166.18l31 36M3.5 206.85l31 36M3.5 247.52l31 36M3.5 288.19l31 36M3.5 328.86l31 36M3.5 369.53l31 36"/>
+      </svg>
+
+      <div class="about__rule about__rule--bottom" aria-hidden="true"></div>
+
+      <svg class="about__ticks" viewBox="0 0 51 36" aria-hidden="true"><path d="M.5 0v36M49.5 0v36"/></svg>
+
+      <svg class="about__circuit" viewBox="0 0 345 95" aria-hidden="true">
+        <path d="M0 59.5h104.5l30.5-31h91l28-28h88.5M50 81h81l30-33h81l29.5-30h70M108 92h35l32.5-32.5h89L296 28h45.5"/>
+        <circle cx="104.5" cy="59.5" r="3.75"/>
+        <circle cx="226" cy="28.5" r="3.75"/>
+        <circle cx="131" cy="81" r="3.75"/>
+      </svg>
     </section>
 
     <!-- ============ ACTIVITIES (auto-scrolling carousel) ============ -->
     <section class="activity" id="activity" aria-labelledby="activity-title">
-      <img class="activity__glow" src="assets/images/sparkles-activity.png" alt="" width="480" height="750" aria-hidden="true">
       <svg class="sparkle sparkle--faint activity__spark-a" aria-hidden="true"><use href="#sparkle"/></svg>
       <svg class="sparkle sparkle--gold activity__spark-b" aria-hidden="true"><use href="#sparkle"/></svg>
 
-      <h2 class="activity__title" id="activity-title">เนื้อหากิจกรรมในค่าย</h2>
+      <div class="activity__intro">
+        <p class="eyebrow" lang="en">WORKSHOP<br>PREVIEW</p>
+        <h2 class="activity__title" id="activity-title">เนื้อหากิจกรรมในค่าย</h2>
+        <!-- One description per slide, same order as the carousel; js/main.js slides them along with the cards.
+             Keep each one to 3 lines on desktop so the buttons below stay put. -->
+        <div class="activity__leads">
+          <p class="activity__lead is-active" id="track-ai">ไขความลับว่า AI เรียนรู้จากข้อมูลได้อย่างไร แล้วลองเทรนโมเดลจดจำรูปภาพด้วยตัวเองแบบไม่ต้องเขียนโค้ดยาก พร้อมชวนคิดว่าจะใช้ AI อย่างรู้ทันและสร้างสรรค์ได้อย่างไร</p>
+          <p class="activity__lead" id="track-web">รู้จักเบื้องหลังเว็บไซต์ที่เราใช้ทุกวัน ลองจัดหน้าตาด้วย HTML และ CSS ใส่ลูกเล่นด้วย JavaScript แล้วสร้างเว็บแรกของตัวเองที่เปิดให้เพื่อนๆ เข้าชมได้จริง</p>
+          <p class="activity__lead" id="track-game">เปลี่ยนไอเดียให้กลายเป็นเกมที่เล่นได้จริง ออกแบบตัวละคร ด่าน และกติกา แล้วเขียนโค้ดให้ทุกอย่างขยับ ก่อนเปิดให้เพื่อนต่างบ้านมาลองเล่นในวันโชว์ผลงาน</p>
+          <p class="activity__lead" id="track-iot">เมื่อโค้ดออกไปขยับโลกจริง ลองต่อวงจรกับบอร์ดไมโครคอนโทรลเลอร์ อ่านค่าจากเซนเซอร์ สั่งไฟและมอเตอร์ให้ทำงาน แล้วเชื่อมทุกอย่างเข้ากับอินเทอร์เน็ตเพื่อควบคุมผ่านมือถือ</p>
+          <p class="activity__lead" id="track-cyber">สวมบทแฮกเกอร์สายขาว ฝึกไขปริศนาแบบ CTF ถอดรหัสลับ และตามหาช่องโหว่ที่ซ่อนอยู่ พร้อมเรียนรู้วิธีปกป้องบัญชีและข้อมูลส่วนตัวจากภัยออนไลน์รอบตัวเรา</p>
+        </div>
+
+        <div class="carousel__controls">
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="สายก่อนหน้า" aria-controls="activity-track">
+            <svg aria-hidden="true"><use href="#chevrons-left"/></svg>
+          </button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="สายถัดไป" aria-controls="activity-track">
+            <svg aria-hidden="true"><use href="#chevrons-left"/></svg>
+          </button>
+          <div class="carousel__dots" role="group" aria-label="เลือกสาย"></div>
+        </div>
+      </div>
 
       <!-- Slides are cloned by js/main.js for the endless loop. data-start = the slide shown first. -->
-      <div class="carousel" data-start="1" aria-roledescription="carousel" aria-label="สายกิจกรรมในค่าย">
-        <div class="carousel__viewport">
-          <ul class="carousel__track">
-            <li class="carousel__slide">
-              <article class="activity-card activity-card--web">
-                <!-- TODO: replace the placeholder with <img src="assets/images/character-webdev.png" alt="ตัวละครสาย WEB DEV"> -->
-                <div class="activity-card__art activity-card__art--soon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48"><path d="M17 14 7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/></svg>
-                </div>
-                <h3 class="activity-card__title">WEB DEV</h3>
-                <p class="activity-card__desc">Description</p>
-              </article>
-            </li>
-            <li class="carousel__slide">
-              <article class="activity-card">
-                <div class="activity-card__art">
-                  <img src="assets/images/character-ai.png" alt="ตัวละครสาย AI" width="841" height="866">
-                </div>
-                <h3 class="activity-card__title">AI</h3>
-                <p class="activity-card__desc">Description</p>
-              </article>
-            </li>
-            <li class="carousel__slide">
-              <article class="activity-card activity-card--game">
-                <!-- TODO: replace the placeholder with <img src="assets/images/character-gamedev.png" alt="ตัวละครสาย GAME DEV"> -->
-                <div class="activity-card__art activity-card__art--soon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48"><path d="M15 15h18c6 0 10 5 10 12v4c0 4-3 6-6 6-2 0-4-1-5-3l-2-3H18l-2 3c-1 2-3 3-5 3-3 0-6-2-6-6v-4c0-7 4-12 10-12ZM14 22v8M10 26h8"/><circle cx="31" cy="24" r="1.6"/><circle cx="36" cy="28" r="1.6"/></svg>
-                </div>
-                <h3 class="activity-card__title">GAME DEV</h3>
-                <p class="activity-card__desc">Description</p>
-              </article>
-            </li>
-            <li class="carousel__slide">
-              <article class="activity-card activity-card--iot">
-                <!-- TODO: replace the placeholder with <img src="assets/images/character-iot.png" alt="ตัวละครสาย IOT"> -->
-                <div class="activity-card__art activity-card__art--soon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 13V7M29 13V7M19 41v-6M29 41v-6M13 19H7M13 29H7M41 19h-6M41 29h-6"/></svg>
-                </div>
-                <h3 class="activity-card__title">IOT</h3>
-                <p class="activity-card__desc">Description</p>
-              </article>
-            </li>
-            <li class="carousel__slide">
-              <article class="activity-card activity-card--cyber">
-                <!-- TODO: replace the placeholder with <img src="assets/images/character-cyber.png" alt="ตัวละครสาย CYBER SECURITY"> -->
-                <div class="activity-card__art activity-card__art--soon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48"><path d="M24 6 39 12v11c0 9-6 16-15 19C15 39 9 32 9 23V12Z"/><path d="M18 24l4 4 8-8"/></svg>
-                </div>
-                <h3 class="activity-card__title activity-card__title--long">CYBER SECURITY</h3>
-                <p class="activity-card__desc">Description</p>
-              </article>
-            </li>
-          </ul>
+      <div class="carousel" data-start="0" aria-roledescription="carousel" aria-label="สายกิจกรรมในค่าย">
+        <span class="carousel__corner carousel__corner--tl" aria-hidden="true"></span>
+        <span class="carousel__corner carousel__corner--tr" aria-hidden="true"></span>
+        <span class="carousel__corner carousel__corner--bl" aria-hidden="true"></span>
+        <span class="carousel__corner carousel__corner--br" aria-hidden="true"></span>
+
+        <div class="carousel__card">
+          <div class="carousel__viewport">
+            <!-- Character art: assets/images/tracks/*.webp are the Chibi drawings lined up on one shared circle
+                 (made from assets/images/Chibi/*.png). The circle behind them is CSS (.activity-card__art::before). -->
+            <ul class="carousel__track" id="activity-track">
+              <li class="carousel__slide">
+                <article class="activity-card activity-card--ai" aria-describedby="track-ai">
+                  <div class="activity-card__art">
+                    <img src="assets/images/tracks/ai.webp" alt="ตัวละครสาย AI" width="920" height="936" decoding="async">
+                  </div>
+                  <h3 class="activity-card__title">AI</h3>
+                </article>
+              </li>
+              <li class="carousel__slide">
+                <article class="activity-card activity-card--web" aria-describedby="track-web">
+                  <div class="activity-card__art">
+                    <img src="assets/images/tracks/webdev.webp" alt="ตัวละครสาย WEB DEV" width="920" height="936" decoding="async">
+                  </div>
+                  <h3 class="activity-card__title">WEB DEV</h3>
+                </article>
+              </li>
+              <li class="carousel__slide">
+                <article class="activity-card activity-card--game" aria-describedby="track-game">
+                  <div class="activity-card__art">
+                    <img src="assets/images/tracks/gamedev.webp" alt="ตัวละครสาย GAME DEV" width="920" height="936" decoding="async">
+                  </div>
+                  <h3 class="activity-card__title">GAME DEV</h3>
+                </article>
+              </li>
+              <li class="carousel__slide">
+                <article class="activity-card activity-card--iot" aria-describedby="track-iot">
+                  <div class="activity-card__art">
+                    <img src="assets/images/tracks/iot.webp" alt="ตัวละครสาย IOT" width="920" height="936" decoding="async">
+                  </div>
+                  <h3 class="activity-card__title">IOT</h3>
+                </article>
+              </li>
+              <li class="carousel__slide">
+                <article class="activity-card activity-card--cyber" aria-describedby="track-cyber">
+                  <div class="activity-card__art">
+                    <img src="assets/images/tracks/cyber.webp" alt="ตัวละครสาย CYBER SECURITY" width="920" height="936" decoding="async">
+                  </div>
+                  <h3 class="activity-card__title activity-card__title--long">CYBER SECURITY</h3>
+                </article>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div class="carousel__dots" role="group" aria-label="เลือกสาย"></div>
       </div>
     </section>
 
     <!-- ============ TIMELINE ============ -->
     <section class="timeline" id="schedule" aria-labelledby="timeline-title">
-      <img class="timeline__glow" src="assets/images/sparkles-timeline.png" alt="" width="486" height="820" aria-hidden="true">
-
       <header class="timeline__head">
         <h2 class="timeline__title" id="timeline-title">กำหนดการ</h2>
         <p class="timeline__sub" lang="en">Timeline</p>
@@ -246,7 +320,7 @@
   </main>
 
   <!-- ============ ORGANIZER & SPONSORS ============ -->
-  <footer class="footer">
+  <footer class="footer" id="sponsors">
     <div class="footer__box">
       <h2 class="footer__label" lang="en">Organized by</h2>
       <svg class="footer__logo" viewBox="0 0 1286 1612" role="img" aria-label="โลโก้ชุมนุมนิสิตภาควิชาวิทยาการคอมพิวเตอร์">
@@ -255,26 +329,21 @@
       </svg>
       <p class="footer__org">ชุมนุมนิสิตภาควิชาวิทยาการคอมพิวเตอร์<br>มหาวิทยาลัยเกษตรศาสตร์</p>
 
-      <h2 class="footer__sponsors">ผู้สนับสนุนโครงการ</h2>
+      <h2 class="footer__label footer__label--sponsors" lang="en">Sponsors</h2>
 
-      <!-- TODO: swap the placeholders for real sponsor logos (and add <ul class="tier__logos"> to the other tiers) -->
-      <section class="tier" aria-label="Diamond Sponsors">
-        <h3 class="tier__name" lang="en">Diamond Sponsors</h3>
-        <ul class="tier__logos">
-          <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
-          <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
-          <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
-          <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
-          <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
-        </ul>
-      </section>
-      <section class="tier" aria-label="Platinum Sponsors"><h3 class="tier__name" lang="en">Platinum Sponsors</h3></section>
-      <section class="tier" aria-label="Gold Sponsors"><h3 class="tier__name" lang="en">Gold Sponsors</h3></section>
-      <section class="tier" aria-label="Silver Sponsors"><h3 class="tier__name" lang="en">Silver Sponsors</h3></section>
-      <section class="tier" aria-label="Bronze Sponsors"><h3 class="tier__name" lang="en">Bronze Sponsors</h3></section>
+      <!-- TODO: swap the placeholders for real sponsor logos -->
+      <ul class="sponsors">
+        <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
+        <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
+        <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
+        <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
+        <li><img src="assets/images/sponsor-placeholder.png" alt="ผู้สนับสนุน (รอโลโก้)" width="242" height="221" loading="lazy"></li>
+      </ul>
     </div>
   </footer>
 
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
