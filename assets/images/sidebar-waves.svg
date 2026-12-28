@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 1080" preserveAspectRatio="none">
-  <g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2" vector-effect="non-scaling-stroke">
-    <path vector-effect="non-scaling-stroke" d="M74 0C52 80 44 160 58 215S104 320 116 370"/>
-    <path vector-effect="non-scaling-stroke" d="M-2 80C38 170 80 300 116 478"/>
-    <path vector-effect="non-scaling-stroke" d="M-2 393C24 480 30 600 28 760S16 1000 6 1082"/>
-    <path vector-effect="non-scaling-stroke" d="M56 560C82 650 93 800 90 900S80 1030 74 1082"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 1080" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-1" y="-0.1" width="3" height="1.2">
+      <feGaussianBlur stdDeviation="3.6"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="2" stroke-linecap="round" filter="url(#soft)">
+    <path d="M56 70C44 112 44 140 56 190"/>
+    <path d="M-2 252Q10 284 54 377"/>
+    <path d="M-2 416 54 512"/>
+    <path d="M-2 572C20 640 27 720 26 800S14 980-2 1050"/>
   </g>
 </svg>
